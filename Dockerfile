@@ -29,9 +29,8 @@ RUN composer install --no-dev --optimize-autoloader
 RUN npm install
 RUN npm run build
 
-# Clear caches and set permissions for Laravel storage
-RUN php artisan optimize:clear
+# Set permissions for Laravel storage
 RUN chmod -R 777 storage bootstrap/cache
 
-# Run migrations and start the server using Render's $PORT
-CMD ["sh", "-c", "php artisan migrate --force && php artisan serve --host=0.0.0.0 --port=${PORT:-8000}"]
+# Run optimizations, migrations, and start the server using Render's $PORT
+CMD ["sh", "-c", "php artisan optimize:clear && php artisan migrate --force && php artisan serve --host=0.0.0.0 --port=${PORT:-8000}"]
