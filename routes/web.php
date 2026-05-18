@@ -83,4 +83,16 @@ Route::middleware('auth')->group(function () {
     });
 });
 
+// ── TEMPORARY ROUTE FOR RENDER DEPLOYMENT ─────────────────────────────────
+// Visit https://your-render-url.onrender.com/render-setup-db ONE TIME 
+// after deployment is live to create the admin user and dummy data.
+Route::get('/render-setup-db', function () {
+    try {
+        \Illuminate\Support\Facades\Artisan::call('db:seed', ['--force' => true]);
+        return 'Database seeded successfully! You can now log in with admin@farmtech.com using password: password.';
+    } catch (\Exception $e) {
+        return 'Error seeding database: ' . $e->getMessage();
+    }
+});
+
 require __DIR__.'/auth.php';
