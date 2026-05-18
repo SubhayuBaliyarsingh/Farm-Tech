@@ -32,5 +32,5 @@ RUN npm run build
 # Set permissions for Laravel storage
 RUN chmod -R 777 storage bootstrap/cache
 
-# Run optimizations, migrations, and start the server using Render's $PORT
-CMD ["sh", "-c", "php artisan optimize:clear && php artisan migrate --force && php artisan serve --host=0.0.0.0 --port=${PORT:-8000}"]
+# Run migrations, optimizations, and start the server using Render's $PORT
+CMD ["sh", "-c", "php artisan migrate --force && php artisan optimize:clear && php artisan serve --host=0.0.0.0 --port=${PORT:-8000}"]
